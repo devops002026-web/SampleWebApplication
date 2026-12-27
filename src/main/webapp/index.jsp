@@ -68,8 +68,8 @@
       <h1>Sample Web Application</h1>
 
       <p>
-        A clean and simple Java-based web application built using jenkins, deployed on New
-        <strong>Apache Tomcat</strong> using webhooks 1234567890
+        A clean and simple Java-based web application built using jenkins, downloaded the war from JFrog aritfacts and deployed on New
+        <strong>Apache Tomcat</strong> 
       </p>
 
       <div class="info">
@@ -83,7 +83,7 @@
       </div>
 
       <footer>
-        © 2026 Sample Web App | DevOps Practice Project | 23 FEB 2026
+        © 2026 Sample Web App | DevOps Practice Project | 27 DEC 2026
       </footer>
     </div>
   </body>
