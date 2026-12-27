@@ -68,7 +68,7 @@
       <h1>Sample Web Application</h1>
 
       <p>
-        A clean and simple Java-based web application built using jenkins, downloaded the war from JFrog aritfacts and deployed on New
+        A clean and simple Java-based web application built using jenkins, downloaded war from JFrog artifactory and deployed on New
         <strong>Apache Tomcat</strong> 
       </p>
 
