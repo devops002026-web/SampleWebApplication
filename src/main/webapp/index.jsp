@@ -69,7 +69,7 @@
 
       <p>
         A clean and simple Java-based web application built and tested using maven, using jenkins packed and deployed to artifactory, downloaded war from JFrog and deployed on 
-        <strong>Apache Tomcat</strong> 
+        <strong>Apache Tomcat server</strong> 
       </p>
 
       <div class="info">
