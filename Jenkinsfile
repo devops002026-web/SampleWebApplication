@@ -5,6 +5,7 @@ pipeline {
     }
 
     stages {
+
         stage("Checkout") {
             steps {
                 checkout([
@@ -18,39 +19,98 @@ pipeline {
             }
         }
 
-        stage("Build") {
+        stage("Build and Test") {
             steps {
-                echo "Building application"
                 sh "mvn clean install"
             }
         }
 
-        stage("Test") {
+        stage("Deploy to JFrog") {
             steps {
-                echo "Testing the application"
-                sh "mvn test"
-            }
-        }
-
-        stage("Deploy to JFROG") {
-            steps {
-                echo "Deploying the application"
-
                 configFileProvider([
                     configFile(
                         fileId: '72e86e8a-151b-49eb-8438-cd41a1e4d646',
                         variable: "MYSETTINGS"
                     )
                 ]) {
+                    sh 'mvn deploy -s "$MYSETTINGS"'
+                }
+            }
+        }
+
+        stage("Download Latest WAR") {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'jfrog_pass',
+                        usernameVariable: 'ART_USER',
+                        passwordVariable: 'ART_PASS'
+                    )
+                ]) {
                     sh '''
-                        echo "Using Maven settings file: $MYSETTINGS"
+                        set -e
 
-                        mvn deploy -s "$MYSETTINGS"
+                        BASE_URL="http://43.204.215.123:8081/artifactory/libs-snapshot-local/com/example/sample-webapp/1.2-SNAPSHOT"
 
-                        echo "Deployed successfully"
+                        curl -fsS -u "$ART_USER:$ART_PASS" \
+                            "$BASE_URL/maven-metadata.xml" -o metadata.xml
+
+                        TIMESTAMP=$(grep -oPm1 '(?<=<timestamp>)[^<]+' metadata.xml)
+                        BUILD=$(grep -oPm1 '(?<=<buildNumber>)[^<]+' metadata.xml)
+
+                        WAR="sample-webapp-1.2-$TIMESTAMP-$BUILD.war"
+
+                        echo "Downloading latest WAR: $WAR"
+
+                        curl -fsS -u "$ART_USER:$ART_PASS" \
+                            "$BASE_URL/$WAR" -o /tmp/$WAR
+
+                        echo "WAR downloaded successfully"
                     '''
                 }
             }
+        }
+
+        stage("Deploy to Tomcat") {
+            steps {
+                sh '''
+                    set -e
+
+                    WAR=$(ls -t /tmp/sample-webapp-1.2-*.war | head -1)
+
+                    echo "Stopping Tomcat..."
+
+                    sudo /usr/tomcat/tomcat10/bin/shutdown.sh || true
+
+                    sleep 5
+
+                    echo "Removing old WAR..."
+
+                    sudo rm -f /usr/tomcat/tomcat10/webapps/sample-webapp.war
+
+                    sudo rm -rf /usr/tomcat/tomcat10/webapps/sample-webapp
+
+                    echo "Copying latest WAR..."
+
+                    sudo cp "$WAR" /usr/tomcat/tomcat10/webapps/sample-webapp.war
+
+                    echo "Starting Tomcat..."
+
+                    sudo /usr/tomcat/tomcat10/bin/startup.sh
+
+                    echo "Deployment completed successfully!"
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "Application deployed successfully!"
+        }
+
+        failure {
+            echo "Pipeline failed. Check Jenkins console."
         }
     }
 }
