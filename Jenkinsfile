@@ -80,23 +80,23 @@ pipeline {
 
                     echo "Stopping Tomcat..."
 
-                    sudo /usr/tomcat/tomcat10/bin/shutdown.sh || true
+                    sudo /opt/tomcat/tomcat-11/bin/shutdown.sh || true
 
                     sleep 5
 
                     echo "Removing old WAR..."
 
-                    sudo rm -f /usr/tomcat/tomcat10/webapps/sample-webapp.war
+                    sudo rm -f /opt/tomcat/tomcat-11/webapps/sample-webapp.war
 
-                    sudo rm -rf /usr/tomcat/tomcat10/webapps/sample-webapp
+                    sudo rm -rf /opt/tomcat/tomcat-11/webapps/sample-webapp
 
                     echo "Copying latest WAR..."
 
-                    sudo cp "$WAR" /usr/tomcat/tomcat10/webapps/sample-webapp.war
+                    sudo cp "$WAR" /opt/tomcat/tomcat-11/webapps/sample-webapp.war
 
                     echo "Starting Tomcat..."
 
-                    sudo /usr/tomcat/tomcat10/bin/startup.sh
+                    sudo /opt/tomcat/tomcat-11/bin/startup.sh
 
                     echo "Deployment completed successfully!"
                 '''
