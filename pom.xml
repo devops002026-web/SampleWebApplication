@@ -46,12 +46,12 @@
    <distributionManagement>
      <snapshotRepository>
         <id>libs-snapshot-local</id>
-        <url>http://52.66.96.5:8081/artifactory/libs-snapshot-local</url>
+        <url>http://43.204.215.123:8081/artifactory/libs-snapshot-local</url>
     </snapshotRepository>
 
     <repository>
         <id>libs-release-local</id>
-        <url>http://52.66.96.5:8081/artifactory/libs-release-local</url>
+        <url>http://43.204.215.123:8081/artifactory/libs-release-local</url>
     </repository>
    </distributionManagement>
 
