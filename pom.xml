@@ -46,7 +46,8 @@
    <distributionManagement>
      <snapshotRepository>
         <id>libs-snapshot-local</id>
-        <url>http://43.204.215.123:8081/artifactory/libs-snapshot-local</url>
+         <url>http://43.204.215.123:8081/artifactory/libs-snapshot-local</url>
+       
     </snapshotRepository>
 
     <repository>
