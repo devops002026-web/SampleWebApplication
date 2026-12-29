@@ -41,7 +41,11 @@ pipeline {
                         variable: "MYSETTINGS"
                     )
                 ]) {
-                    sh 'mvn deploy -s "$MAVEN_SETTINGS"'
+                    sh '''
+                    echo "using maven settings file: $MYSETTINGS"
+                    mvn deploy -s "$MAVEN_SETTINGS"
+                    echo "deployed succeesffuly
+                    '''
                 }
             }
         }
