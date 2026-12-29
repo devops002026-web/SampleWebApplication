@@ -1,3 +1,4 @@
+
 pipeline {
     agent {
         label "Agent1"
@@ -42,9 +43,11 @@ pipeline {
                     )
                 ]) {
                     sh '''
-                    echo "using maven settings file: $MYSETTINGS"
-                    mvn deploy -s "$MAVEN_SETTINGS"
-                    echo "deployed succeesffuly
+                        echo "Using Maven settings file: $MYSETTINGS"
+
+                        mvn deploy -s "$MYSETTINGS"
+
+                        echo "Deployed successfully"
                     '''
                 }
             }
